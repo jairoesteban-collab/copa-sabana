@@ -1,6 +1,6 @@
 # Copa Sabana
 
-Votacion de platos por duelos (cuartos, semifinales, final) para el autoservicio.
+Votacion de platos por duelos (cuartos, semifinales, final) para Sabana.
 
 - `index.html` + `img/`: la pagina (sin dependencias; JS minimo para celulares basicos). `?demo=cuartos|semis|final|campeon` la muestra sin guardar votos.
 - `backend/Code.gs`: servicio de votos en Google Apps Script, ligado a la hoja de Google "Copa Sabana - Votos" (pestañas Votos, Respuestas, Rondas). Despliegue: aplicacion web, ejecutar como el dueno, acceso "Cualquiera". La URL de despliegue esta en `index.html` (variable `API`). Cambiar el codigo requiere una nueva implementacion para que la pagina lo use.

@@ -133,7 +133,7 @@ function revisarCierres() {
       cuerpo += '\nCAMPEON: ' + NOMBRES[campeon] + '\n';
       var rs = hoja_('Respuestas').getDataRange().getValues(), fr = {}, sug = [];
       for (var i = 1; i < rs.length; i++) { if (rs[i][2] === 'frecuencia') fr[rs[i][3]] = (fr[rs[i][3]] || 0) + 1; else if (rs[i][2] === 'sugerencia') sug.push(rs[i][3]); }
-      cuerpo += '\nFrecuencia con la que almuerzan en el autoservicio:\n';
+      cuerpo += '\nFrecuencia con la que almuerzan en Sabana:\n';
       ['todos','3-4','1-2','casi-nunca'].forEach(function (k) { cuerpo += '  ' + k + ': ' + (fr[k] || 0) + '\n'; });
       cuerpo += '\nSugerencias (' + sug.length + '):\n' + (sug.length ? sug.map(function (s) { return ' - ' + s; }).join('\n') : ' (ninguna)') + '\n';
     } else {
