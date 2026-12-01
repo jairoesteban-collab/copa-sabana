@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#E63946">
+<title>La Copa Sabana</title>
+<style>
+:root{--rojo:#E63946;--azul:#1D5BA3;--amar:#FFD60A;--crema:#FFF8E7;--tinta:#1c1c1c;--gris:#6b6b6b;--ok:#1D5BA3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--crema);color:var(--tinta);font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:12px 14px 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.top img{height:46px;width:auto;display:block}
+.badge{background:var(--azul);color:#fff;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-radius:999px;white-space:nowrap}
+h1,h2{font-weight:900;text-transform:uppercase;letter-spacing:.01em;margin:0;line-height:1.05;color:var(--rojo);text-shadow:2px 2px 0 var(--amar)}
+h1{font-size:34px}
+h2{font-size:25px}
+p{margin:8px 0}
+.sub{color:var(--gris)}
+.screen{display:none;animation:in .25s ease-out}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px 14px;font:inherit;font-weight:900;font-size:18px;text-transform:uppercase;letter-spacing:.02em;color:#fff;background:var(--rojo);box-shadow:0 4px 0 #a82430;cursor:pointer;margin-top:14px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a82430}
+.btn.azul{background:var(--azul);box-shadow:0 4px 0 #134076}
+.btn.azul:active{box-shadow:0 1px 0 #134076}
+.btn.claro{background:#fff;color:var(--azul);border:2px solid var(--azul);box-shadow:none}
+.btn[disabled]{opacity:.5}
+.hero{text-align:center;padding:10px 0 0}
+.hero img.big{width:78%;max-width:300px;height:auto;margin:4px auto 6px;display:block}
+.hero .lead{font-size:18px;font-weight:700;margin:12px 6px 0}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.chip{background:#fff;border:2px solid var(--amar);border-radius:12px;padding:8px 10px;font-weight:800;font-size:13px}
+.progress{display:flex;gap:6px;margin:6px 0 10px}
+.progress i{flex:1;height:8px;border-radius:6px;background:#e7dfc9}
+.progress i.hecho{background:var(--azul)}
+.progress i.ahora{background:var(--rojo)}
+.vwrap{position:relative}
+.versus{display:flex;flex-direction:column;gap:10px}
+.card{position:relative;border:3px solid #fff;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.12);cursor:pointer;padding:0;text-align:left;font:inherit;color:inherit;width:100%;display:block}
+.card .ph{position:relative;aspect-ratio:16/10;background:#eee}
+.card img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+.card .ref{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;padding:3px 7px;border-radius:8px;letter-spacing:.03em}
+.card .nm{padding:10px 12px;font-weight:900;font-size:20px;line-height:1.1;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card .pct{font-size:22px;color:var(--azul);min-width:3.2em;text-align:right}
+.bar{height:10px;background:#eee;margin:0 12px 12px;border-radius:8px;overflow:hidden;display:none}
+.bar b{display:block;height:100%;width:0;background:var(--azul);transition:width .7s ease-out}
+.card .pct{display:none}
+.versus.votado .pct,.versus.votado .bar{display:block}
+.versus.votado .pct{display:block}
+.versus.votado .card{cursor:default}
+.card.mio{border-color:var(--rojo)}
+.card.mio .bar b{background:var(--rojo)}
+.card.mio .nm::after{content:"TU VOTO";font-size:11px;background:var(--rojo);color:#fff;border-radius:8px;padding:3px 7px;letter-spacing:.05em}
+.card.otro{opacity:.72}
+.vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--amar);color:var(--tinta);font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid #fff;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.25);pointer-events:none}
+.q{font-weight:900;font-size:22px;margin:4px 0 10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--azul);color:var(--tinta);border-radius:14px;padding:15px 14px;font:inherit;font-weight:800;font-size:17px;margin-top:10px;cursor:pointer}
+.opt:active{background:#e8f0fb}
+.tabla{background:#fff;border-radius:16px;padding:6px 12px;box-shadow:0 3px 10px rgba(0,0,0,.08);margin-top:10px}
+.fila{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f0e9d6}
+.fila:last-child{border-bottom:0}
+.fila .pos{width:26px;height:26px;border-radius:50%;background:var(--azul);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.fila.gana .pos{background:var(--rojo)}
+.fila .th{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
+.fila .tx{flex:1;min-width:0}
+.fila .tx b{display:block;font-size:15px;line-height:1.1}
+.fila .tx .mini{height:6px;background:#eee;border-radius:6px;margin-top:5px;overflow:hidden}
+.fila .tx .mini i{display:block;height:100%;background:var(--azul)}
+.fila.gana .tx .mini i{background:var(--rojo)}
+.fila .p{font-weight:900;font-size:18px;color:var(--azul);min-width:2.8em;text-align:right}
+.gr{font-weight:900;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--azul);padding:10px 0 0}
+.nota{font-size:13px;color:var(--gris);text-align:center;margin-top:8px}
+.msg{background:#fff;border-left:6px solid var(--amar);border-radius:10px;padding:10px 12px;margin-top:10px;font-weight:700}
+textarea{width:100%;border:2px solid #d9cfb5;border-radius:12px;padding:12px;font:inherit;min-height:72px;resize:none;background:#fff}
+.champ{text-align:center}
+.champ .tabla{text-align:left}
+.champ .trofeo{width:100%;border-radius:18px;border:4px solid var(--amar);display:block;margin:10px 0}
+.champ .etq{display:inline-block;background:var(--rojo);color:#fff;font-weight:900;text-transform:uppercase;padding:8px 14px;border-radius:999px;letter-spacing:.04em;font-size:14px}
+.foot{margin-top:22px;text-align:center;font-size:11px;color:var(--gris)}
+.err{background:#fff1f1;border:2px solid var(--rojo);padding:12px;border-radius:12px;font-weight:700;margin-top:12px}
+.sk{height:200px;border-radius:18px;background:linear-gradient(90deg,#f0e9d6,#fff7df,#f0e9d6);background-size:200% 100%;animation:sk 1.2s infinite;margin-top:12px}
+@keyframes sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}.bar b{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="img/logo.png" alt="Sabana, Sabores Caseritos" width="86" height="46"><span class="badge" id="badge">Copa Sabana</span></div>
+
+  <div id="cargando" class="screen on"><div class="sk"></div><div class="sk" style="height:60px"></div></div>
+
+  <section id="s-intro" class="screen">
+    <div class="hero">
+      <h1>La Copa<br>Sabana</h1>
+      <p class="lead">Ustedes eligen el plato campe&oacute;n. El ganador entra al autoservicio.</p>
+      <div class="chips"><span class="chip" id="chip-ronda">Cuartos de final</span><span class="chip">2 minutos</span><span class="chip">An&oacute;nimo</span></div>
+    </div>
+    <button class="btn" id="b-empezar">Empezar a votar</button>
+    <p class="nota">Un voto por duelo. Sin nombre, sin registro.</p>
+  </section>
+
+  <section id="s-duelo" class="screen">
+    <div class="progress" id="prog"></div>
+    <h2 id="duelo-tit">Duelo 1</h2>
+    <p class="sub" id="duelo-ayuda">Toca el plato que prefieres.</p>
+    <div class="vwrap"><div class="versus" id="versus"></div><div class="vs">VS</div></div>
+    <button class="btn azul" id="b-sig" style="display:none">Siguiente duelo</button>
+  </section>
+
+  <section id="s-freq" class="screen">
+    <p class="sub">Una pregunta r&aacute;pida</p>
+    <div class="q">&iquest;Cada cu&aacute;nto almuerzas en el autoservicio?</div>
+    <button class="opt" data-f="todos">Todos los d&iacute;as</button>
+    <button class="opt" data-f="3-4">3 o 4 veces por semana</button>
+    <button class="opt" data-f="1-2">1 o 2 veces por semana</button>
+    <button class="opt" data-f="casi-nunca">Casi nunca</button>
+  </section>
+
+  <section id="s-tabla" class="screen">
+    <h2 id="tabla-tit">As&iacute; va la copa</h2>
+    <div class="msg" id="tabla-msg" style="display:none"></div>
+    <div class="tabla" id="tabla"></div>
+    <p class="nota" id="tabla-nota"></p>
+    <button class="btn" id="b-wa">Retar a mis compa&ntilde;eros por WhatsApp</button>
+    <div id="sug-box" style="margin-top:18px">
+      <div class="q" style="font-size:18px">&iquest;Qu&eacute; plato falta en la copa?</div>
+      <textarea id="sug" maxlength="120" placeholder="Escr&iacute;belo aqu&iacute; (opcional)"></textarea>
+      <button class="btn azul" id="b-sug">Enviar sugerencia</button>
+    </div>
+  </section>
+
+  <section id="s-campeon" class="screen champ">
+    <span class="etq">Campe&oacute;n elegido por ustedes</span>
+    <h1 id="camp-nom" style="margin-top:10px"></h1>
+    <img id="camp-img" class="trofeo" alt="">
+    <p class="lead" style="font-weight:700">Gracias por votar. Este plato llega al autoservicio.</p>
+    <div class="tabla" id="tabla-final"></div>
+  </section>
+
+  <section id="s-aviso" class="screen">
+    <h2 id="aviso-tit"></h2>
+    <p id="aviso-txt" class="lead" style="font-weight:700"></p>
+    <div id="aviso-tabla" class="tabla" style="display:none"></div>
+  </section>
+
+  <div class="foot">Im&aacute;genes de referencia creadas para esta votaci&oacute;n. Sabana &middot; Sabores Caseritos</div>
+</div>
+<noscript><p style="padding:16px">Activa JavaScript para votar en la Copa Sabana.</p></noscript>
+
+<script>
+(function(){
+"use strict";
+/* ===== CONFIGURACION ===== */
+var API = "https://script.google.com/macros/s/AKfycby-jpt8VufmVIxuntJVboXZ1Ds9wzsxO27Gx6LDI6O9ZtMFab99Mh2O0-isxPra2olg/exec";
+var PLATOS = {
+  chuleta:{n:"Chuleta valluna",i:"img/chuleta.jpg"},
+  brosty:{n:"Pollo brosty",i:"img/brosty.jpg"},
+  pastor:{n:"Cerdo al pastor",i:"img/pastor.jpg"},
+  crispy:{n:"Cerdo crispy BBQ",i:"img/crispy.jpg"},
+  albondigas:{n:"Albóndigas",i:"img/albondigas.jpg"},
+  pernil:{n:"Pernil de pollo criollo",i:"img/pernil.jpg"},
+  naranja:{n:"Pollo a la naranja",i:"img/naranja.jpg"},
+  espaguetis:{n:"Espaguetis",i:"img/espaguetis.jpg"}
+};
+var LABELS = {cuartos:"Cuartos de final",semis:"Semifinales",final:"La gran final"};
+var LS_PREFIX = "copa_sabana_";
+
+/* ===== utilidades ===== */
+function $(id){return document.getElementById(id)}
+function store(k,v){try{if(v===undefined){return window.localStorage.getItem(LS_PREFIX+k)}window.localStorage.setItem(LS_PREFIX+k,v)}catch(e){return null}}
+function show(id){var s=document.querySelectorAll(".screen");for(var i=0;i<s.length;i++){s[i].classList.remove("on")}$(id).classList.add("on");window.scrollTo(0,0)}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function voterId(){var v=store("voter");if(!v){v="v"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);store("voter",v)}return v}
+function pct(a,b){var t=a+b;return t?Math.round(a*100/t):50}
+
+/* ===== estado ===== */
+var S=null, votosRonda={}, idx=0, params=new URLSearchParams(window.location.search);
+if(params.has("demo")){API=""}
+
+function demoState(){
+  var r=params.get("demo")||"cuartos";
+  var pares={cuartos:[["C1","chuleta","brosty"],["C2","pastor","crispy"],["C3","albondigas","pernil"],["C4","naranja","espaguetis"]],
+             semis:[["S1","chuleta","pastor"],["S2","albondigas","naranja"]],final:[["F1","chuleta","albondigas"]]};
+  if(r==="campeon"){return {ok:true,open:false,round:"final",champion:"chuleta",duels:[{id:"F1",a:"chuleta",b:"albondigas",va:61,vb:43}],voters:104}}
+  if(r==="pronto"){return {ok:true,open:false,round:"pronto",starts:"2026-12-09",duels:[]}}
+  var d=pares[r]||pares.cuartos;
+  return {ok:true,open:true,round:r,ends:"2026-12-11",voters:87,duels:d.map(function(x,i){return {id:x[0],a:x[1],b:x[2],va:20+i*3,vb:17+i*2}})};
+}
+
+function getState(){
+  if(!API){return Promise.resolve(demoState())}
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var to=setTimeout(function(){if(ctrl)ctrl.abort()},9000);
+  return fetch(API+(API.indexOf("?")>-1?"&":"?")+"action=state&_="+Date.now(),{signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){clearTimeout(to);return r.json()});
+}
+
+function sendVote(duelId,pick){
+  if(!API){return Promise.resolve()}
+  var body=JSON.stringify({action:"vote",voter:voterId(),round:S.round,duel:duelId,pick:pick});
+  return fetch(API,{method:"POST",body:body}).catch(function(){
+    var q=[];try{q=JSON.parse(store("cola")||"[]")}catch(e){}
+    q.push(body);store("cola",JSON.stringify(q));
+  });
+}
+function flushQueue(){
+  if(!API)return;var q=[];try{q=JSON.parse(store("cola")||"[]")}catch(e){}
+  if(!q.length)return;store("cola","[]");
+  q.forEach(function(b){fetch(API,{method:"POST",body:b}).catch(function(){})});
+}
+
+/* ===== pantallas ===== */
+function badge(){$("badge").textContent=LABELS[S.round]||"Copa Sabana"}
+
+function renderIntro(){
+  badge();$("chip-ronda").textContent=LABELS[S.round]||"Copa";show("s-intro");
+}
+
+function progress(){
+  var h="";for(var i=0;i<S.duels.length;i++){h+='<i class="'+(i<idx?"hecho":(i===idx?"ahora":""))+'"></i>'}
+  $("prog").innerHTML=h;
+}
+
+function renderDuelo(){
+  var d=S.duels[idx];progress();
+  $("duelo-tit").textContent=(S.round==="final"?"La gran final":"Duelo "+(idx+1)+" de "+S.duels.length);
+  $("duelo-ayuda").textContent="Toca el plato que prefieres.";
+  $("b-sig").style.display="none";
+  var v=$("versus");v.className="versus";
+  v.innerHTML=cardHtml(d,"a")+cardHtml(d,"b");
+  var cs=v.querySelectorAll(".card");
+  for(var i=0;i<cs.length;i++){(function(el){el.addEventListener("click",function(){votar(el.getAttribute("data-k"))})})(cs[i])}
+  show("s-duelo");
+}
+function cardHtml(d,k){
+  var p=PLATOS[d[k]];
+  return '<button class="card" data-k="'+k+'"><div class="ph"><img src="'+p.i+'" alt="'+esc(p.n)+'" decoding="async"><span class="ref">Imagen de referencia</span></div>'+
+         '<div class="nm"><span>'+esc(p.n)+'</span><span class="pct">0%</span></div><div class="bar"><b></b></div></button>';
+}
+function votar(k){
+  var d=S.duels[idx];if(votosRonda[d.id])return;
+  votosRonda[d.id]=k;store("v_"+S.round+"_"+d.id,k);
+  if(k==="a")d.va++;else d.vb++;
+  sendVote(d.id,d[k]);
+  var v=$("versus");v.className="versus votado";
+  var cs=v.querySelectorAll(".card"),pa=pct(d.va,d.vb),vals={a:pa,b:100-pa};
+  for(var i=0;i<cs.length;i++){
+    var key=cs[i].getAttribute("data-k");
+    cs[i].className="card "+(key===k?"mio":"otro");
+    cs[i].querySelector(".pct").textContent=vals[key]+"%";
+    (function(b,w){setTimeout(function(){b.style.width=w+"%"},40)})(cs[i].querySelector(".bar b"),vals[key]);
+  }
+  $("duelo-ayuda").textContent="Así van los votos en este momento.";
+  var last=idx>=S.duels.length-1;
+  var sig=$("b-sig");sig.textContent=last?"Ver la tabla":"Siguiente duelo";sig.style.display="block";
+  if(navigator.vibrate){try{navigator.vibrate(30)}catch(e){}}
+}
+function siguiente(){
+  if(idx<S.duels.length-1){idx++;renderDuelo();return}
+  store("hecho_"+S.round,"1");
+  if(!store("freq")){show("s-freq")}else{renderTabla(true)}
+}
+
+function filasHtml(duels){
+  return duels.map(function(d,n){
+    var p=pct(d.va,d.vb),rs=[{id:d.a,p:p,gana:d.va>=d.vb},{id:d.b,p:100-p,gana:d.vb>d.va}];
+    if(rs[1].p>rs[0].p){rs.reverse()}
+    var h=(duels.length>1?'<div class="gr">'+(S.round==="final"?"Final":"Duelo "+(n+1))+'</div>':'');
+    return h+rs.map(function(r){
+      var pl=PLATOS[r.id];
+      return '<div class="fila'+(r.gana?" gana":"")+'"><img class="th" src="'+pl.i+'" alt="" loading="lazy">'+
+        '<div class="tx"><b>'+esc(pl.n)+'</b><div class="mini"><i style="width:'+r.p+'%"></i></div></div><span class="p">'+r.p+'%</span></div>';
+    }).join("");
+  }).join("");
+}
+function renderTabla(prop){
+  badge();
+  $("tabla-tit").textContent="Así va la copa";
+  var m=$("tabla-msg");
+  if(prop){m.style.display="block";m.textContent="Gracias por votar. Vuelve cuando abra la siguiente ronda y mira quién avanza."}
+  else{m.style.display="none"}
+  $("tabla").innerHTML=filasHtml(S.duels);
+  $("tabla-nota").textContent=(S.voters?S.voters+" compañeros ya votaron. ":"")+(S.ends?"La ronda cierra el "+fechaLarga(S.ends)+".":"");
+  $("sug-box").style.display=store("sug")?"none":"block";
+  show("s-tabla");
+}
+function fechaLarga(iso){
+  var m=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var p=String(iso).slice(0,10).split("-");if(p.length<3)return iso;
+  return parseInt(p[2],10)+" de "+m[parseInt(p[1],10)-1];
+}
+
+function renderCampeon(){
+  var d=S.duels[0],id=S.champion||(d.va>=d.vb?d.a:d.b),p=PLATOS[id];
+  $("camp-nom").textContent=p.n;$("camp-img").src=p.i;$("camp-img").alt=p.n;
+  $("tabla-final").innerHTML=filasHtml(S.duels);
+  $("badge").textContent="Campeón";show("s-campeon");
+}
+function renderAviso(t,x,duels){
+  $("aviso-tit").textContent=t;$("aviso-txt").textContent=x;
+  var tb=$("aviso-tabla");if(duels&&duels.length){tb.style.display="block";tb.innerHTML=filasHtml(duels)}else{tb.style.display="none"}
+  show("s-aviso");
+}
+
+/* ===== eventos ===== */
+$("b-empezar").addEventListener("click",function(){idx=0;
+  // saltar duelos ya votados en este dispositivo
+  while(idx<S.duels.length&&store("v_"+S.round+"_"+S.duels[idx].id)){votosRonda[S.duels[idx].id]=store("v_"+S.round+"_"+S.duels[idx].id);idx++}
+  if(idx>=S.duels.length){renderTabla(true)}else{renderDuelo()}
+});
+$("b-sig").addEventListener("click",siguiente);
+$("s-freq").addEventListener("click",function(e){
+  var f=e.target&&e.target.getAttribute&&e.target.getAttribute("data-f");if(!f)return;
+  store("freq",f);
+  if(API){fetch(API,{method:"POST",body:JSON.stringify({action:"freq",voter:voterId(),freq:f})}).catch(function(){})}
+  renderTabla(true);
+});
+$("b-wa").addEventListener("click",function(){
+  var url=window.location.href.split("?")[0].split("#")[0];
+  var t="Estoy votando en la Copa Sabana: ¿cuál es el mejor plato? Vota tú también: "+url;
+  window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");
+});
+$("b-sug").addEventListener("click",function(){
+  var t=$("sug").value.replace(/\s+/g," ").trim();if(!t)return;
+  if(API){fetch(API,{method:"POST",body:JSON.stringify({action:"sug",voter:voterId(),text:t.slice(0,120)})}).catch(function(){})}
+  store("sug","1");$("sug-box").innerHTML='<div class="msg">Gracias, la tendremos en cuenta.</div>';
+});
+
+/* ===== arranque ===== */
+function init(){
+  flushQueue();
+  getState().then(function(st){
+    S=st;
+    if(!S||!S.ok){throw new Error("estado")}
+    if(S.round==="pronto"){renderAviso("Muy pronto","La Copa Sabana arranca el "+fechaLarga(S.starts)+". Escanea el código ese día y vota.");return}
+    if(S.champion){renderCampeon();return}
+    if(!S.open){renderAviso("Ronda cerrada","Ya se cerraron los votos de esta ronda. Mira cómo quedó y vuelve en la siguiente.",S.duels);return}
+    var hecho=store("hecho_"+S.round);
+    if(hecho){renderTabla(true)}else{renderIntro()}
+  }).catch(function(){
+    show("s-aviso");
+    $("aviso-tit").textContent="No pudimos conectar";
+    $("aviso-txt").innerHTML='Revisa tu señal e intenta de nuevo.<button class="btn" onclick="location.reload()">Reintentar</button>';
+    $("aviso-tabla").style.display="none";
+  });
+}
+init();
+})();
+</script>
+</body>
+</html>
